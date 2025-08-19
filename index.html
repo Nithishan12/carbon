@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Quest</title>
+    <link rel="stylesheet" href="ecostyles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🌿 Eco Quest</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#quests-section">Quests</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#leaderboard">Leaderboard</a>
+            <a href="#rewards">Rewards</a>
+            <a href="#settings">Settings</a>
+            <a href="#profile">Profile</a>
+            <a href="../Hielo-1.0.0/index.html" class="highlight">EARTH</a>
+        </nav>
+        <div class="eco-balance" id="ecoBalance">🌿 276 ECO</div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h1>Your mission: Reduce your footprint, one quest at a time</h1>
+            <p>Together, Eco Questers have saved <span id="co2Saved">78,943</span> kg of CO₂ this month</p>
+            <button id="startQuest">Start Your First Quest</button>
+        </section>
+
+        <section class="tabs" id="quests-section">
+            <button class="tab-btn active" onclick="showTab(event, 'quests')">Quests</button>
+            <button class="tab-btn" onclick="showTab(event, 'quizzes')">Quizzes (+15 ECO)</button>
+        </section>
+
+        <!-- Quests List -->
+        <section id="quests" class="tab-content active">
+            <div class="quest">
+                <div>
+                    <h3>Meat-Free Day</h3>
+                    <p>~1 kg CO₂</p>
+                </div>
+                <span>3 ECO</span>
+                <button onclick="earnCoins(3)">Join Quest</button>
+            </div>
+            <div class="quest">
+                <div>
+                    <h3>Car-Free Commute</h3>
+                    <p>~5 kg CO₂</p>
+                </div>
+                <span>10 ECO</span>
+                <button onclick="earnCoins(10)">Join Quest</button>
+            </div>
+            <div class="quest">
+                <div>
+                    <h3>Plastic-Free 24 Hours</h3>
+                    <p>~3 kg CO₂</p>
+                </div>
+                <span>8 ECO</span>
+                <button onclick="earnCoins(8)">Join Quest</button>
+            </div>
+            <div class="quest">
+                <div>
+                    <h3>Plant 10 Trees</h3>
+                    <p>~25 kg CO₂</p>
+                </div>
+                <span>50 ECO</span>
+                <button onclick="earnCoins(50)">Join Quest</button>
+            </div>
+        </section>
+
+        <!-- Quizzes List -->
+        <section id="quizzes" class="tab-content">
+            <div class="quest">
+                <div>
+                    <h3>Sustainable Living Basics</h3>
+                    <p>Learn eco-friendly habits</p>
+                </div>
+                <span>+15 ECO</span>
+                <button>Take Quiz</button>
+            </div>
+            <div class="quest">
+                <div>
+                    <h3>Climate Change Myths</h3>
+                    <p>Bust common myths</p>
+                </div>
+                <span>+15 ECO</span>
+                <button>Take Quiz</button>
+            </div>
+            <div class="quest">
+                <div>
+                    <h3>Eco-Friendly Tech</h3>
+                    <p>Explore green technology</p>
+                </div>
+                <span>+15 ECO</span>
+                <button>Take Quiz</button>
+            </div>
+        </section>
+
+        <section id="dashboard" class="page-section">
+            <h2>Dashboard</h2>
+            <p>Your progress and stats will be shown here.</p>
+        </section>
+
+        <section id="leaderboard" class="page-section">
+            <h2>Leaderboard</h2>
+            <p>See how you rank against other Eco Questers.</p>
+        </section>
+
+        <section id="rewards" class="page-section">
+            <h2>Rewards</h2>
+            <p>Redeem your ECO coins for cool rewards.</p>
+        </section>
+
+        <section id="settings" class="page-section">
+            <h2>Settings</h2>
+            <p>Manage your account settings.</p>
+        </section>
+
+        <section id="profile" class="page-section">
+            <h2>Profile</h2>
+            <p>Your user profile.</p>
+        </section>
+    </main>
+
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="quizTitle"></h2>
+            <div id="quizContent">
+                <p id="question"></p>
+                <div id="options"></div>
+            </div>
+            <button id="submitAnswer">Submit</button>
+            <p id="feedback"></p>
+        </div>
+    </div>
+
+    <div id="buyCoinsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeBuyModal">&times;</span>
+            <h2>Buy ECO Coins</h2>
+            <div class="packages-container">
+                <div class="coin-package">
+                    <h3>100 ECO</h3>
+                    <p>$0.99</p>
+                    <button class="buy-btn" data-amount="100">Buy Now</button>
+                </div>
+                <div class="coin-package">
+                    <h3>550 ECO</h3>
+                    <p>$4.99</p>
+                    <button class="buy-btn" data-amount="550">Buy Now</button>
+                </div>
+                <div class="coin-package">
+                    <h3>1200 ECO</h3>
+                    <p>$9.99</p>
+                    <button class="buy-btn" data-amount="1200">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ecopress.js" defer></script>
+</body>
+</html>
